@@ -164,12 +164,14 @@
     });
   }
 
-  /* ---------- 7. 咨询表单（前端校验 + 生成邮件草稿） ---------- */
+  /* ---------- 7. 咨询表单（前端校验 + 提交至 Formsubmit 转发邮箱） ---------- */
   function initForm() {
     var form = document.querySelector('#inquiry-form');
     if (!form) return;
 
     var tip = form.querySelector('.form-result');
+    var btn = form.querySelector('button[type="submit"]');
+    var endpoint = form.getAttribute('action') || '';
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -197,32 +199,42 @@
         return;
       }
 
-      // 无后端环境下，汇总为邮件草稿，保证线索不丢失
-      var mailTo = form.getAttribute('data-mailto') || '';
-      var subject = '【官网咨询】' + org + ' · ' + (type || '合作咨询');
-      var body = [
-        '联系人：' + name,
-        '单位名称：' + org,
-        '联系电话：' + phone,
-        '合作类型：' + (type || '未选择'),
-        '预算区间：' + (budget || '未选择'),
-        '',
-        '需求描述：',
-        msg || '（未填写）',
-        '',
-        '—— 来源：www.waxan.cn 官网咨询表单'
-      ].join('\n');
+      // 组装提交数据（含 _subject / _captcha / _template 等隐藏控制字段）
+      var payload = {};
+      d.forEach(function (v, k) { payload[k] = v; });
 
-      if (tip) {
-        tip.textContent = '已生成咨询邮件，请在弹出的邮件客户端中点击发送；也可直接致电我们。';
-        tip.style.color = '#1F9D6B';
-      }
+      if (btn) { btn.disabled = true; btn.style.opacity = '.65'; }
+      if (tip) { tip.textContent = '提交中，请稍候…'; tip.style.color = '#2b3a55'; }
 
-      if (mailTo) {
-        window.location.href = 'mailto:' + mailTo +
-          '?subject=' + encodeURIComponent(subject) +
-          '&body=' + encodeURIComponent(body);
-      }
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
+        .then(function (res) {
+          if (res && res.success) {
+            form.reset();
+            if (tip) {
+              tip.textContent = '提交成功，我们会在 2 个工作日内与你联系。';
+              tip.style.color = '#1F9D6B';
+            }
+          } else {
+            if (tip) {
+              tip.textContent = '提交未成功，请直接致电 136 0836 8885 或发邮件至 waxan@foxmail.com。';
+              tip.style.color = '#C0392B';
+            }
+          }
+        })
+        .catch(function () {
+          if (tip) {
+            tip.textContent = '网络异常，提交未成功，请直接致电 136 0836 8885 或发邮件至 waxan@foxmail.com。';
+            tip.style.color = '#C0392B';
+          }
+        })
+        .finally(function () {
+          if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+        });
     });
   }
 
