@@ -1179,3 +1179,24 @@ table { border-collapse: collapse; width: 100%; }
   .hero, .phead, .sect--ink { background: #fff !important; color: #000 !important; }
   .hero h1, .phead h1, .sect--ink h2, .sect--ink h3 { color: #000 !important; }
 }
+
+/* ---------- 表单：隐私同意勾选 ---------- */
+.field--consent { margin-top: 4px; }
+.ck { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.8; color: var(--tx-2); cursor: pointer; }
+.ck input[type="checkbox"] { width: 16px; height: 16px; margin-top: 4px; flex: none; accent-color: var(--navy); cursor: pointer; }
+.ck a { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.ck a:hover { color: var(--gold); }
+
+/* ---------- 法律页（隐私政策 / 法律声明）正文 ---------- */
+.legal { padding-bottom: 20px; }
+.legal h3 { font-size: 19px; color: var(--tx-1); margin: 40px 0 14px; padding-left: 13px; border-left: 3px solid var(--gold); line-height: 1.5; }
+.legal h3:first-child { margin-top: 6px; }
+.legal p { font-size: 15px; line-height: 1.95; color: var(--tx-2); margin: 0 0 14px; }
+.legal ul { margin: 0 0 16px; padding-left: 20px; }
+.legal li { font-size: 15px; line-height: 1.95; color: var(--tx-2); margin-bottom: 7px; }
+.legal strong { color: var(--tx-1); font-weight: 600; }
+.legal .meta { font-size: 13.5px; color: var(--tx-3); margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--line); }
+@media (max-width: 700px) {
+  .legal h3 { font-size: 17px; }
+  .legal p, .legal li { font-size: 14.5px; }
+}

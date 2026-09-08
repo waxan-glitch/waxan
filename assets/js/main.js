@@ -196,6 +196,16 @@
           tip.textContent = '联系电话格式有误，请检查后重新提交。';
           tip.style.color = '#C0392B';
         }
+
+        return;
+      }
+
+      var consent = form.querySelector('#f-consent');
+      if (consent && !consent.checked) {
+        if (tip) {
+          tip.textContent = '请先阅读并同意《隐私政策》，勾选后再提交。';
+          tip.style.color = '#C0392B';
+        }
         return;
       }
 
