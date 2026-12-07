@@ -301,7 +301,7 @@ table { border-collapse: collapse; width: 100%; }
 /* ---------- 6. 首屏 ---------- */
 .hero {
   position: relative;
-  background: var(--ink) url("../images/hero-plaque.jpg") center 50%/cover no-repeat;
+  background: var(--ink);
   color: var(--tx-inv);
   overflow: hidden;
   padding: 108px 0 0;
@@ -312,9 +312,9 @@ table { border-collapse: collapse; width: 100%; }
   position: absolute; inset: 0;
   z-index: 1;
   background-image:
-    linear-gradient(96deg, rgba(8,29,50,.74) 0%, rgba(8,29,50,.48) 32%, rgba(8,29,50,.12) 62%, rgba(8,29,50,.26) 100%),
-    linear-gradient(180deg, rgba(8,29,50,.34) 0%, rgba(8,29,50,.10) 44%, rgba(8,29,50,.64) 100%),
-    radial-gradient(ellipse 60% 76% at 8% 6%, rgba(42, 118, 168, .30), transparent 60%);
+    linear-gradient(96deg, rgba(10,37,64,.50) 0%, rgba(10,37,64,.28) 36%, rgba(10,37,64,.08) 68%, rgba(10,37,64,.32) 100%),
+    linear-gradient(180deg, rgba(8,29,50,.36) 0%, rgba(8,29,50,.10) 46%, rgba(8,29,50,.58) 100%),
+    radial-gradient(ellipse 46% 62% at 82% 48%, rgba(239,104,55,.16), transparent 66%);
 }
 .hero::after {
   content: "";
@@ -330,7 +330,26 @@ table { border-collapse: collapse; width: 100%; }
 }
 .hero > .wrap { position: relative; z-index: 3; }
 
-.hero-inner { max-width: 880px; padding-bottom: 84px; }
+.hero-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 4vw, 60px);
+}
+.hero-inner { flex: 1 1 auto; max-width: 720px; padding-bottom: 84px; }
+.hero-art {
+  flex: 0 0 auto;
+  width: clamp(240px, 30vw, 430px);
+}
+.hero-art img {
+  display: block;
+  width: 100%; height: auto;
+  filter: drop-shadow(0 26px 46px rgba(0, 0, 0, .55));
+}
+@media (max-width: 980px) {
+  .hero-row { flex-direction: column; align-items: stretch; gap: 0; }
+  .hero-inner { max-width: none; padding-bottom: 30px; }
+  .hero-art { width: 100%; max-width: 520px; margin: 0 auto 34px; }
+}
 
 .hero-tag {
   display: inline-flex;
