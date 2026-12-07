@@ -276,7 +276,7 @@ table { border-collapse: collapse; width: 100%; }
 .btn--primary:hover { background: var(--ink); box-shadow: var(--sh-2); transform: translateY(-1px); }
 
 .btn--gold { background: var(--gold); color: #fff; }
-.btn--gold:hover { background: #A87B3E; box-shadow: var(--sh-2); transform: translateY(-1px); }
+.btn--gold:hover { background: #D4552A; box-shadow: var(--sh-2); transform: translateY(-1px); }
 
 .btn--line { border-color: var(--line-2); color: var(--tx-1); background: #fff; }
 .btn--line:hover { border-color: var(--navy); color: var(--navy); box-shadow: var(--sh-1); }
@@ -684,7 +684,7 @@ table { border-collapse: collapse; width: 100%; }
   border: 1px solid var(--line);
   color: var(--tx-2);
 }
-.fl-tag--gold { background: var(--gold-dim); border-color: rgba(239, 104, 55, .3); color: #8E6528; }
+.fl-tag--gold { background: var(--gold-dim); border-color: rgba(239, 104, 55, .3); color: #B44A1E; }
 
 /* ---------- 12. 案例 ---------- */
 .case {
@@ -1056,11 +1056,11 @@ table { border-collapse: collapse; width: 100%; }
   background: var(--gold-dim);
   border: 1px solid rgba(239, 104, 55, .28);
   font-size: 14.2px;
-  color: #7A5620;
+  color: #9B3D18;
   line-height: 1.78;
 }
 .notice svg { flex: none; margin-top: 3px; color: var(--gold); }
-.notice strong { color: #5F421A; }
+.notice strong { color: #7A3015; }
 
 /* ---------- 24. 滚动渐显 ---------- */
 .rv { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
