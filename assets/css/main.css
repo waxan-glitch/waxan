@@ -301,21 +301,27 @@ table { border-collapse: collapse; width: 100%; }
 /* ---------- 6. 首屏 ---------- */
 .hero {
   position: relative;
-  background: var(--ink);
+  background: var(--ink) url("../images/hero-02.jpg") center 46%/cover no-repeat;
   color: var(--tx-inv);
   overflow: hidden;
   padding: 108px 0 0;
 }
+
 .hero::before {
   content: "";
   position: absolute; inset: 0;
+  z-index: 1;
   background-image:
-    radial-gradient(ellipse 62% 78% at 8% 4%, rgba(33, 80, 127, .55), transparent 58%),
-    radial-gradient(ellipse 52% 66% at 96% 92%, rgba(185, 139, 74, .20), transparent 60%);
+    linear-gradient(100deg, rgba(8,23,43,.93) 0%, rgba(8,23,43,.87) 26%, rgba(8,23,43,.60) 58%, rgba(8,23,43,.36) 100%),
+    linear-gradient(180deg, rgba(8,23,43,.20) 0%, rgba(8,23,43,.10) 40%, rgba(8,23,43,.56) 100%),
+    radial-gradient(ellipse 62% 78% at 8% 4%, rgba(33, 80, 127, .40), transparent 58%),
+    radial-gradient(ellipse 52% 66% at 96% 92%, rgba(185, 139, 74, .16), transparent 60%);
 }
 .hero::after {
   content: "";
   position: absolute; inset: 0;
+  z-index: 1;
+  pointer-events: none;
   background-image:
     linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
@@ -323,7 +329,7 @@ table { border-collapse: collapse; width: 100%; }
   mask-image: radial-gradient(ellipse 82% 72% at 50% 34%, #000 15%, transparent 78%);
   -webkit-mask-image: radial-gradient(ellipse 82% 72% at 50% 34%, #000 15%, transparent 78%);
 }
-.hero .wrap { position: relative; z-index: 2; }
+.hero > .wrap { position: relative; z-index: 3; }
 
 .hero-inner { max-width: 880px; padding-bottom: 84px; }
 
@@ -1199,4 +1205,26 @@ table { border-collapse: collapse; width: 100%; }
 @media (max-width: 700px) {
   .legal h3 { font-size: 17px; }
   .legal p, .legal li { font-size: 14.5px; }
+}
+
+
+/* ===== 案例卡片配图 ===== */
+.case-photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.case-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .7s var(--ease);
+}
+.case:hover .case-photo img { transform: scale(1.045); }
+.case-photo::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8,23,43,.06) 0%, rgba(8,23,43,.30) 100%);
+  pointer-events: none;
 }
