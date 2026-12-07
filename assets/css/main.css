@@ -96,7 +96,11 @@ table { border-collapse: collapse; width: 100%; }
 .sect--tight { padding: 72px 0; }
 .sect--gray { background: var(--paper-2); }
 .sect--ink {
-  background: var(--ink);
+  background-color: #050F1A;
+  background-image:
+    radial-gradient(ellipse 40% 56% at 79% 47%, rgba(32, 92, 134, .58), transparent 64%),
+    radial-gradient(ellipse 66% 46% at 50% 116%, rgba(239, 104, 55, .13), transparent 62%),
+    linear-gradient(163deg, #0C2740 0%, #08182A 46%, #050F1A 100%);
   color: var(--tx-inv);
   background-image:
     radial-gradient(ellipse 70% 90% at 12% 0%, rgba(42, 118, 168, .40), transparent 60%),
@@ -312,21 +316,20 @@ table { border-collapse: collapse; width: 100%; }
   position: absolute; inset: 0;
   z-index: 1;
   background-image:
-    linear-gradient(96deg, rgba(10,37,64,.50) 0%, rgba(10,37,64,.28) 36%, rgba(10,37,64,.08) 68%, rgba(10,37,64,.32) 100%),
-    linear-gradient(180deg, rgba(8,29,50,.36) 0%, rgba(8,29,50,.10) 46%, rgba(8,29,50,.58) 100%),
-    radial-gradient(ellipse 46% 62% at 82% 48%, rgba(239,104,55,.16), transparent 66%);
+    linear-gradient(96deg, rgba(3,10,18,.55) 0%, rgba(3,10,18,.32) 38%, rgba(3,10,18,.06) 70%, rgba(3,10,18,.30) 100%),
+    linear-gradient(180deg, rgba(3,10,18,.30) 0%, rgba(3,10,18,.04) 48%, rgba(3,10,18,.52) 100%),
+    radial-gradient(ellipse 44% 58% at 80% 47%, rgba(239,104,55,.14), transparent 64%);
 }
 .hero::after {
   content: "";
   position: absolute; inset: 0;
   z-index: 1;
   pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
-  background-size: 68px 68px;
-  mask-image: radial-gradient(ellipse 82% 72% at 50% 34%, #000 15%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 82% 72% at 50% 34%, #000 15%, transparent 78%);
+  opacity: .16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 140px 140px;
 }
 .hero > .wrap { position: relative; z-index: 3; }
 
