@@ -231,14 +231,14 @@
             }
           } else {
             if (tip) {
-              tip.textContent = '提交未成功，请直接致电 136 0836 8885 或发邮件至 waxan@foxmail.com。';
+              tip.textContent = '提交未成功，请直接致电 136 0836 8885 或发邮件至 waxan@waxan.cn。';
               tip.style.color = '#C0392B';
             }
           }
         })
         .catch(function () {
           if (tip) {
-            tip.textContent = '网络异常，提交未成功，请直接致电 136 0836 8885 或发邮件至 waxan@foxmail.com。';
+            tip.textContent = '网络异常，提交未成功，请直接致电 136 0836 8885 或发邮件至 waxan@waxan.cn。';
             tip.style.color = '#C0392B';
           }
         })
