@@ -240,7 +240,7 @@
         if (timer) clearTimeout(timer);
         if (btn) { btn.disabled = false; btn.style.opacity = ''; }
         if (tip) {
-          tip.innerHTML = msg +
+          tip.textContent = msg +
             '你填写的内容没有丢——点下面的按钮可直接用邮件发送，内容已为你填好；也可以致电 136 0836 8885。';
           tip.style.color = '#C0392B';
         }
@@ -256,7 +256,10 @@
         .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
         .then(function (res) {
           if (timer) clearTimeout(timer);
-          if (res && res.success) {
+          // 注意：FormSubmit 返回的 success 是字符串 "true"/"false"，
+          // Boolean("false") 为真，必须严格比较，否则会被拒的提交误报成功
+          var ok = res && String(res.success) === 'true';
+          if (ok) {
             form.reset();
             hideMailFallback();
             if (tip) {
@@ -264,7 +267,13 @@
               tip.style.color = '#1F9D6B';
             }
           } else {
-            fallback('提交未成功。');
+            var msg = (res && res.message) ? String(res.message) : '';
+            var friendly = '';
+            if (/activ/i.test(msg)) friendly = '该表单尚未在邮箱中完成激活确认。';
+            else if (/referer|web server/i.test(msg)) friendly = '页面来源校验未通过。';
+            else if (/not formatted/i.test(msg)) friendly = '表单配置有误，请联系我们。';
+            else friendly = '提交未成功。';
+            fallback(friendly);
           }
         })
         .catch(function (e) {
