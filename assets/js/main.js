@@ -77,22 +77,38 @@
     var nodes = document.querySelectorAll('[data-count]');
     if (!nodes.length) return;
 
+    // 兜底一：脚本异常时不应露出空值或 0
+    nodes.forEach(function (el) {
+      var t = el.getAttribute('data-count');
+      if (t !== null && el.textContent.trim() === '') el.textContent = t;
+    });
+
     function run(el) {
       var target = parseFloat(el.getAttribute('data-count'));
       var dur = 1300;
       var dec = (target % 1 !== 0) ? 1 : 0;
       var t0 = null;
+      var done = false;
+
+      function finish() {
+        if (done) return;
+        done = true;
+        el.textContent = target.toFixed(dec);
+      }
 
       function step(ts) {
+        if (done) return;
         if (!t0) t0 = ts;
         var p = Math.min((ts - t0) / dur, 1);
         // easeOutCubic
         var e = 1 - Math.pow(1 - p, 3);
         el.textContent = (target * e).toFixed(dec);
         if (p < 1) requestAnimationFrame(step);
-        else el.textContent = target.toFixed(dec);
+        else finish();
       }
       requestAnimationFrame(step);
+      // 兜底二：标签页切到后台时 rAF 会暂停，超过 2.6 秒直接写终值
+      setTimeout(finish, 2600);
     }
 
     if (!('IntersectionObserver' in window)) {
@@ -226,7 +242,7 @@
           if (res && res.success) {
             form.reset();
             if (tip) {
-              tip.textContent = '提交成功，我们会在 2 个工作日内与你联系。';
+              tip.textContent = '提交成功，24 小时内响应，48 小时内给出书面判断。';
               tip.style.color = '#1F9D6B';
             }
           } else {
