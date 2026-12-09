@@ -348,6 +348,13 @@ table { border-collapse: collapse; width: 100%; }
   width: 100%; height: auto;
   filter: drop-shadow(0 26px 46px rgba(0, 0, 0, .55));
 }
+.hero-art-note {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  letter-spacing: .08em;
+  color: rgba(255, 255, 255, .46);
+  text-align: right;
+}
 @media (max-width: 980px) {
   .hero-row { flex-direction: column; align-items: stretch; gap: 0; }
   .hero-inner { max-width: none; padding-bottom: 30px; }
@@ -1247,5 +1254,138 @@ table { border-collapse: collapse; width: 100%; }
   content: "";
   position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(10,37,64,.06) 0%, rgba(10,37,64,.30) 100%);
+  pointer-events: none;
+}
+
+
+/* ===== 表单兜底：第三方服务无响应时的直发邮件入口 ===== */
+.form-fallback {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid rgba(192,57,43,.30);
+  background: rgba(192,57,43,.04);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+.form-fallback .btn { text-decoration: none; }
+.form-fallback-tip {
+  font-size: 13px;
+  color: var(--tx-2);
+  line-height: 1.65;
+}
+
+/* ===== 作品样张网格 ===== */
+/* 错落编排：横向大图与纵向窄图交替，避免整齐方阵的机械感 */
+.sgrid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 22px;
+}
+.scard { margin: 0; display: flex; flex-direction: column; }
+.scard-img {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(10,37,64,.03);
+}
+.scard-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .8s var(--ease);
+}
+.scard:hover .scard-img img { transform: scale(1.035); }
+.scard figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 2px 0;
+}
+.scard figcaption b {
+  font-size: 15px; font-weight: 700; color: var(--tx-1);
+  letter-spacing: .01em;
+}
+.scard figcaption span {
+  font-size: 13px; color: var(--tx-2); line-height: 1.55;
+}
+
+/* 前四张为版式样张：两宽两窄的节奏 */
+.sgrid .scard:nth-child(1) { grid-column: span 7; }
+.sgrid .scard:nth-child(2) { grid-column: span 5; }
+.sgrid .scard:nth-child(3) { grid-column: span 5; }
+.sgrid .scard:nth-child(4) { grid-column: span 7; }
+.sgrid .scard:nth-child(5) { grid-column: span 6; }
+.sgrid .scard:nth-child(6) { grid-column: span 6; }
+.sgrid .scard:nth-child(1) .scard-img,
+.sgrid .scard:nth-child(4) .scard-img { aspect-ratio: 3 / 2; }
+.sgrid .scard:nth-child(2) .scard-img,
+.sgrid .scard:nth-child(3) .scard-img { aspect-ratio: 3 / 2.18; }
+.sgrid .scard:nth-child(5) .scard-img,
+.sgrid .scard:nth-child(6) .scard-img { aspect-ratio: 3 / 2; }
+
+@media (max-width: 980px) {
+  .sgrid { gap: 16px; }
+  .sgrid .scard:nth-child(n) { grid-column: span 6; }
+  .sgrid .scard:nth-child(n) .scard-img { aspect-ratio: 3 / 2; }
+}
+@media (max-width: 700px) {
+  .sgrid .scard:nth-child(n) { grid-column: span 12; }
+}
+
+
+/* ===== 刻意留白框 ===== */
+/* 用来表达"这里本该有内容但我们不写"，做成看得出来的留白，而不是像图没加载出来 */
+.blankframe {
+  position: relative;
+  aspect-ratio: 1.45 / 1;
+  max-width: 400px;
+  margin-left: auto;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(17,68,104,.028) 0%, rgba(239,104,55,.030) 100%),
+    var(--paper-2);
+  border: 1px solid rgba(17,68,104,.20);
+}
+.blankframe-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(17,68,104,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17,68,104,.055) 1px, transparent 1px);
+  background-size: 34px 34px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, #000 55%, transparent 88%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 0%, #000 55%, transparent 88%);
+}
+.blankframe-mark {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 6px;
+}
+.blankframe-cross {
+  width: 26px; height: 26px;
+  position: relative;
+  opacity: .30;
+}
+.blankframe-cross::before,
+.blankframe-cross::after {
+  content: ""; position: absolute; background: var(--navy);
+}
+.blankframe-cross::before { left: 50%; top: 0; width: 1px; height: 100%; transform: translateX(-50%); }
+.blankframe-cross::after { top: 50%; left: 0; height: 1px; width: 100%; transform: translateY(-50%); }
+.blankframe-label {
+  font-size: 14px; font-weight: 700; letter-spacing: .18em;
+  color: rgba(17,68,104,.62);
+}
+.blankframe-sub {
+  font-size: 11.5px; letter-spacing: .12em;
+  color: rgba(78,90,107,.72);
+}
+.blankframe::after {
+  content: ""; position: absolute; inset: 9px;
+  border: 1px dashed rgba(17,68,104,.16);
   pointer-events: none;
 }
