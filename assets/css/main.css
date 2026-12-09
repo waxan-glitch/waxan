@@ -355,6 +355,74 @@ table { border-collapse: collapse; width: 100%; }
   color: rgba(255, 255, 255, .46);
   text-align: right;
 }
+
+/* ---------- 首屏风车 ---------- */
+/* 缓慢往复摆动而非整圈旋转：风车意象在，"万"字负形在任何一帧都读得出 */
+.hero-art {
+  flex: 0 0 auto;
+  width: clamp(240px, 26vw, 360px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.windmill {
+  width: clamp(190px, 22vw, 300px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.windmill::before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(239,104,55,.22) 0%, rgba(239,104,55,.07) 42%, rgba(239,104,55,0) 70%);
+  pointer-events: none;
+}
+.windmill-img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, .45));
+  animation: windmill-sway 9s ease-in-out infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+@keyframes windmill-sway {
+  0%, 100% { transform: rotate(-8deg); }
+  50%      { transform: rotate(8deg); }
+}
+.windmill-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-top: 34px;
+}
+.windmill-cn {
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: #fff;
+  text-indent: .16em;
+}
+.windmill-en {
+  font-size: clamp(13px, 1.5vw, 17px);
+  font-weight: 700;
+  letter-spacing: .34em;
+  color: var(--gold);
+}
+.hero-art .hero-art-note {
+  margin-top: 16px;
+  text-align: center;
+  letter-spacing: .22em;
+  color: rgba(255, 255, 255, .40);
+}
+/* 尊重系统"减弱动效"设置 */
+@media (prefers-reduced-motion: reduce) {
+  .windmill-img { animation: none; transform: none; }
+}
 @media (max-width: 980px) {
   .hero-row { flex-direction: column; align-items: stretch; gap: 0; }
   .hero-inner { max-width: none; padding-bottom: 30px; }
@@ -1274,6 +1342,93 @@ table { border-collapse: collapse; width: 100%; }
   font-size: 13px;
   color: var(--tx-2);
   line-height: 1.65;
+}
+
+/* ===== 覆盖半径 ===== */
+.cov {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.cov-map {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 16px;
+}
+.cov-map svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cov-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cov-card {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 20px 22px;
+}
+.cov-card h3 {
+  margin: 0 0 8px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--tx-1);
+}
+.cov-card p {
+  margin: 0;
+  font-size: 14.2px;
+  line-height: 1.8;
+  color: var(--tx-2);
+}
+@media (max-width: 980px) {
+  .cov { grid-template-columns: 1fr; gap: 26px; }
+}
+
+/* ===== 使命与愿景 ===== */
+.mission {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 60px;
+  align-items: start;
+}
+.mission-item { position: relative; padding-top: 22px; }
+.mission-item + .mission-item { border-left: 1px solid rgba(255,255,255,.14); padding-left: 60px; }
+.mission-k {
+  display: inline-block;
+  font-size: 11.5px;
+  letter-spacing: .22em;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.mission-t {
+  margin: 0 0 16px;
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.4;
+  letter-spacing: .01em;
+  color: #fff;
+}
+.mission-d {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.95;
+  color: var(--tx-inv-2);
+}
+.mission-note {
+  margin: 44px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.14);
+  font-size: 14px;
+  letter-spacing: .04em;
+  color: var(--tx-inv-3);
+}
+@media (max-width: 980px) {
+  .mission { grid-template-columns: 1fr; gap: 40px; }
+  .mission-item + .mission-item { border-left: 0; padding-left: 0; padding-top: 34px; border-top: 1px solid rgba(255,255,255,.12); }
 }
 
 /* ===== 作品样张网格 ===== */
