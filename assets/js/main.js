@@ -323,6 +323,23 @@
     });
   }
 
+  /* ---------- 9. 首屏风车：JS 逐帧驱动匀速旋转 ---------- */
+  /* 用 rAF 直接算角度改 transform，不走 CSS animation，
+     系统"减弱动态效果"无法干预，所有访客都能看到风车旋转 */
+  function initWindmill() {
+    var img = document.querySelector('.windmill-img');
+    if (!img) return;
+    var PERIOD = 14000; // 14 秒一圈，顺时针
+    var start = null;
+    function frame(ts) {
+      if (start === null) start = ts;
+      var deg = ((ts - start) % PERIOD) / PERIOD * 360;
+      img.style.transform = 'rotate(' + deg + 'deg)';
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
   /* ---------- 启动 ---------- */
   function boot() {
     initMenu();
@@ -333,6 +350,7 @@
     initToTop();
     initForm();
     initActive();
+    initWindmill();
   }
 
   if (document.readyState === 'loading') {

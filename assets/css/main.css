@@ -357,7 +357,7 @@ table { border-collapse: collapse; width: 100%; }
 }
 
 /* ---------- 首屏风车 ---------- */
-/* 缓慢往复摆动而非整圈旋转：风车意象在，"万"字负形在任何一帧都读得出 */
+/* 单独一枚风车标识，顺时针匀速整圈旋转；文字与阴影静止，只有图形在转 */
 .hero-art {
   flex: 0 0 auto;
   width: clamp(240px, 26vw, 360px);
@@ -381,47 +381,24 @@ table { border-collapse: collapse; width: 100%; }
   background: radial-gradient(circle at 50% 50%, rgba(239,104,55,.22) 0%, rgba(239,104,55,.07) 42%, rgba(239,104,55,0) 70%);
   pointer-events: none;
 }
+/* 静态投影挂在容器上，不随风车旋转 */
+.windmill::after {
+  content: "";
+  position: absolute;
+  left: 16%; right: 16%; bottom: -7%;
+  height: 14%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 72%);
+  filter: blur(7px);
+  pointer-events: none;
+}
+/* 旋转由 JS requestAnimationFrame 驱动（见 main.js initWindmill），
+   不走 CSS animation，避免系统"减弱动态效果"在渲染层掐断 */
 .windmill-img {
   width: 100%; height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, .45));
-  animation: windmill-sway 9s ease-in-out infinite;
   transform-origin: 50% 50%;
   will-change: transform;
-}
-@keyframes windmill-sway {
-  0%, 100% { transform: rotate(-8deg); }
-  50%      { transform: rotate(8deg); }
-}
-.windmill-brand {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  margin-top: 34px;
-}
-.windmill-cn {
-  font-family: "Songti SC", "STSong", "SimSun", serif;
-  font-size: clamp(34px, 4vw, 52px);
-  font-weight: 700;
-  letter-spacing: .16em;
-  color: #fff;
-  text-indent: .16em;
-}
-.windmill-en {
-  font-size: clamp(13px, 1.5vw, 17px);
-  font-weight: 700;
-  letter-spacing: .34em;
-  color: var(--gold);
-}
-.hero-art .hero-art-note {
-  margin-top: 16px;
-  text-align: center;
-  letter-spacing: .22em;
-  color: rgba(255, 255, 255, .40);
-}
-/* 尊重系统"减弱动效"设置 */
-@media (prefers-reduced-motion: reduce) {
-  .windmill-img { animation: none; transform: none; }
 }
 @media (max-width: 980px) {
   .hero-row { flex-direction: column; align-items: stretch; gap: 0; }
