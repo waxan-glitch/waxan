@@ -232,36 +232,77 @@
       if (btn) { btn.disabled = true; btn.style.opacity = '.65'; }
       if (tip) { tip.textContent = '提交中，请稍候…'; tip.style.color = '#2b3a55'; }
 
+      // 第三方表单服务偶发无响应，加 12 秒超时，避免访客长时间干等
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+
+      function fallback(msg) {
+        if (timer) clearTimeout(timer);
+        if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+        if (tip) {
+          tip.innerHTML = msg +
+            '你填写的内容没有丢——点下面的按钮可直接用邮件发送，内容已为你填好；也可以致电 136 0836 8885。';
+          tip.style.color = '#C0392B';
+        }
+        showMailFallback(form, payload);
+      }
+
       fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
       })
         .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
         .then(function (res) {
+          if (timer) clearTimeout(timer);
           if (res && res.success) {
             form.reset();
+            hideMailFallback();
             if (tip) {
               tip.textContent = '提交成功，24 小时内响应，48 小时内给出书面判断。';
               tip.style.color = '#1F9D6B';
             }
           } else {
-            if (tip) {
-              tip.textContent = '提交未成功，请直接致电 136 0836 8885 或发邮件至 waxan@waxan.cn。';
-              tip.style.color = '#C0392B';
-            }
+            fallback('提交未成功。');
           }
         })
-        .catch(function () {
-          if (tip) {
-            tip.textContent = '网络异常，提交未成功，请直接致电 136 0836 8885 或发邮件至 waxan@waxan.cn。';
-            tip.style.color = '#C0392B';
-          }
-        })
-        .finally(function () {
-          if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+        .catch(function (e) {
+          var timedOut = e && (e.name === 'AbortError' || e.code === 20);
+          fallback(timedOut ? '提交超时。' : '网络异常，提交未成功。');
         });
     });
+  }
+
+  /* ---------- 7b. 表单兜底：改用本机邮件客户端发送 ---------- */
+  function showMailFallback(form, payload) {
+    if (document.getElementById('form-mail-fallback')) return;
+    var order = ['name', 'company', 'phone', 'email', 'msg'];
+    var labels = {
+      name: '姓名', company: '单位', phone: '电话', email: '邮箱', msg: '项目情况'
+    };
+    var lines = [];
+    order.forEach(function (k) {
+      if (payload[k]) lines.push(labels[k] + '：' + payload[k]);
+    });
+    lines.push('');
+    lines.push('（本邮件由官网表单自动生成）');
+
+    var box = document.createElement('div');
+    box.id = 'form-mail-fallback';
+    box.className = 'form-fallback';
+    box.innerHTML =
+      '<a class="btn btn--gold" href="mailto:waxan@waxan.cn?subject=' +
+      encodeURIComponent('官网项目咨询｜' + (payload.company || '') + ' ' + (payload.name || '')) +
+      '&body=' + encodeURIComponent(lines.join('\n')) +
+      '">用邮件发送给我</a>' +
+      '<span class="form-fallback-tip">点击后会打开邮件客户端，内容已自动填好，发送即可。</span>';
+    form.insertAdjacentElement('afterend', box);
+  }
+
+  function hideMailFallback() {
+    var box = document.getElementById('form-mail-fallback');
+    if (box && box.parentNode) box.parentNode.removeChild(box);
   }
 
   /* ---------- 8. 当前页导航高亮 ---------- */
