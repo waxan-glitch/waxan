@@ -344,7 +344,7 @@
   /* 浏览器禁止零交互自动出声，故首次用户交互后淡入播放一次；
      风车可点击播放/暂停，随时可控。音频用 m4a，全平台兼容。 */
   function initSong() {
-    var audio = new Audio('assets/audio/waxan-theme.m4a');
+    var audio = new Audio('assets/audio/waxan-theme.m4a?v=202612171005');
     audio.preload = 'none';
     audio.volume = 0;
     audio.loop = false;
@@ -372,16 +372,21 @@
         .catch(function () {});
     }
 
-    // 风车点击：播放/暂停（用户主动，最高优先）
-    if (btn) {
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        userToggled = true;
-        if (audio.paused) {
-          audio.play().then(function () { fade(0.5); setBadge(true); }).catch(function () {});
-        } else {
-          fade(0, function () { audio.pause(); }); setBadge(false);
-        }
+    // 风车 / 徽标点击：播放或暂停（用户主动，最高优先）
+    function toggleSong(e) {
+      if (e) e.preventDefault();
+      userToggled = true;
+      if (audio.paused) {
+        audio.play().then(function () { fade(0.5); setBadge(true); }).catch(function () {});
+      } else {
+        fade(0, function () { audio.pause(); }); setBadge(false);
+      }
+    }
+    if (btn) btn.addEventListener('click', toggleSong);
+    if (badge) {
+      badge.addEventListener('click', toggleSong);
+      badge.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') toggleSong(e);
       });
     }
 
