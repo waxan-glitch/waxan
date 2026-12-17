@@ -344,7 +344,7 @@
   /* 浏览器禁止零交互自动出声，故首次用户交互后淡入播放一次；
      风车可点击播放/暂停，随时可控。音频用 m4a，全平台兼容。 */
   function initSong() {
-    var audio = new Audio('assets/audio/waxan-theme.m4a?v=202612171005');
+    var audio = new Audio('assets/audio/waxan-theme.m4a?v=202612171115');
     audio.preload = 'none';
     audio.volume = 0;
     audio.loop = false;
