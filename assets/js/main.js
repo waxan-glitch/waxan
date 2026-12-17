@@ -340,6 +340,81 @@
     requestAnimationFrame(frame);
   }
 
+  /* ---------- 10. 万宣司歌：首次交互淡入一次 + 风车点击切换 ---------- */
+  /* 浏览器禁止零交互自动出声，故首次用户交互后淡入播放一次；
+     风车可点击播放/暂停，随时可控。音频用 m4a，全平台兼容。 */
+  function initSong() {
+    var audio = new Audio('assets/audio/waxan-theme.m4a');
+    audio.preload = 'none';
+    audio.volume = 0;
+    audio.loop = false;
+
+    var autoPlayed = false;
+    var userToggled = false;
+    var badge = document.getElementById('songBadge');
+    var btn = document.getElementById('songToggle');
+
+    function setBadge(playing) {
+      if (!badge) return;
+      badge.classList.toggle('is-playing', !!playing);
+    }
+    function fade(to, cb) {
+      var step = 0.05, v = audio.volume;
+      var id = setInterval(function () {
+        v += (to > v ? step : -step);
+        if ((to > v) ? v >= to : v <= 0.001) {
+          v = to; clearInterval(id); audio.volume = v; if (cb) cb();
+        } else { audio.volume = Math.max(0, Math.min(1, v)); }
+      }, 180);
+    }
+    function playOnce() {
+      audio.play().then(function () { fade(0.34); setBadge(true); })
+        .catch(function () {});
+    }
+
+    // 风车点击：播放/暂停（用户主动，最高优先）
+    if (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        userToggled = true;
+        if (audio.paused) {
+          audio.play().then(function () { fade(0.5); setBadge(true); }).catch(function () {});
+        } else {
+          fade(0, function () { audio.pause(); }); setBadge(false);
+        }
+      });
+    }
+
+    // 首次交互：若用户尚未主动操作过，淡入播放一次
+    var onFirst = function () {
+      if (autoPlayed || userToggled) { remove(); return; }
+      autoPlayed = true;
+      remove();
+      // 略延迟，避免与点击动作本身冲突
+      setTimeout(playOnce, 350);
+    };
+    var events = ['click', 'touchstart', 'keydown', 'wheel', 'scroll'];
+    function remove() { events.forEach(function (ev) { document.removeEventListener(ev, onFirst, { passive: true }); }); }
+    events.forEach(function (ev) { document.addEventListener(ev, onFirst, { passive: true }); });
+
+    // 结束时复位徽标
+    audio.addEventListener('ended', function () { setBadge(false); audio.volume = 0; });
+  }
+
+  /* ---------- 11. 关于页：歌词版按钮 ---------- */
+  function initSongLyrics() {
+    var btn = document.getElementById('songPlayLyrics');
+    var video = document.getElementById('songVideo');
+    if (!btn || !video) return;
+    btn.addEventListener('click', function () {
+      if (video.paused) { video.play().then(function () { btn.textContent = '❚❚ 暂停'; }).catch(function () {}); }
+      else { video.pause(); btn.textContent = '▶ 播放歌词版'; }
+    });
+    video.addEventListener('ended', function () { btn.textContent = '▶ 播放歌词版'; });
+    video.addEventListener('pause', function () { btn.textContent = '▶ 播放歌词版'; });
+    video.addEventListener('play', function () { btn.textContent = '❚❚ 暂停'; });
+  }
+
   /* ---------- 启动 ---------- */
   function boot() {
     initMenu();
@@ -351,6 +426,8 @@
     initForm();
     initActive();
     initWindmill();
+    initSong();
+    initSongLyrics();
   }
 
   if (document.readyState === 'loading') {
